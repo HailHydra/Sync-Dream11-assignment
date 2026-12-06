@@ -55,7 +55,15 @@ try {
   for (const width of [280, 320, 375, 430]) {
     await command('Emulation.setDeviceMetricsOverride', { width, height: 812, deviceScaleFactor: 1, mobile: true });
     await command('Page.navigate', { url: `${baseUrl}/` });
-    await wait(900);
+    await wait(600);
+    await evaluate('localStorage.clear()');
+    await command('Page.navigate', { url: `${baseUrl}/` });
+    await wait(600);
+    const authScreen = await evaluate('({ width:innerWidth, scrollWidth:document.documentElement.scrollWidth, demoBtn:!!document.querySelector(".sp-demo-cta"), signInBtn:!!document.querySelector(".sp-signin-cta") })');
+    if (authScreen.demoBtn) {
+      await evaluate('document.querySelector(".sp-demo-cta").click()');
+      await wait(300);
+    }
     const before = await evaluate('({ width:innerWidth, scrollWidth:document.documentElement.scrollWidth, cards:document.querySelectorAll(".sp-match-featured").length })');
     const homeShot = await command('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
     await writeFile(resolve(`dist/mobile-home-${width}.png`), Buffer.from(homeShot.data, 'base64'));
@@ -82,9 +90,9 @@ try {
     const profile = await evaluate('({ heading:document.querySelector(".signup-details h1")?.textContent, scrollWidth:document.documentElement.scrollWidth, nameField:!!document.querySelector("#signup-name") })');
     const profileShot = await command('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
     await writeFile(resolve(`dist/mobile-profile-${width}.png`), Buffer.from(profileShot.data, 'base64'));
-    if ([before.scrollWidth, after.scrollWidth, filteredSport.scrollWidth, detail.scrollWidth, joinedRoom.scrollWidth, profile.scrollWidth].some(value => value > width)) throw new Error(`Horizontal overflow at ${width}px.`);
-    if (after.sportTiles !== 15 || filteredSport.fixtures < 1 || !detail.connectPanel || !detail.roomPanel || !joinedRoom.invite || !joinedRoom.chat || !profile.nameField) throw new Error(`A mobile screen did not render at ${width}px.`);
-    console.log(JSON.stringify({ width, before, after, filteredSport, detail, joinedRoom, profile }));
+    if ([authScreen.scrollWidth, before.scrollWidth, after.scrollWidth, filteredSport.scrollWidth, detail.scrollWidth, joinedRoom.scrollWidth, profile.scrollWidth].some(value => value > width)) throw new Error(`Horizontal overflow at ${width}px.`);
+    if (!authScreen.demoBtn || !authScreen.signInBtn || after.sportTiles !== 15 || filteredSport.fixtures < 1 || !detail.connectPanel || !detail.roomPanel || !joinedRoom.invite || !joinedRoom.chat || !profile.nameField) throw new Error(`A mobile screen did not render at ${width}px.`);
+    console.log(JSON.stringify({ width, authScreen, before, after, filteredSport, detail, joinedRoom, profile }));
   }
 } finally {
   socket?.close();

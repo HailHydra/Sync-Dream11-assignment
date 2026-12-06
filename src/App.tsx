@@ -36,6 +36,7 @@ import { StreamPanel } from "./StreamPanel";
 import { useStream } from "./useStream";
 import { sportCatalog } from "./sportCatalog";
 import { SportGlyph } from "./SportGlyph";
+import { saveProfile } from "./profile";
 
 type Tab = "home" | "live" | "catchup" | "favorites" | "profile";
 const languages: {
@@ -265,8 +266,16 @@ export default function App() {
       return;
     }
     if (step === 5) {
-      localStorage.setItem("sync-display-name", displayName.trim());
+      const mergedSports = [...new Set([...prefs.sports, ...prefs.interests])];
       save({ ...prefs, onboarded: true });
+      saveProfile({
+        signedIn: true,
+        mode: "user",
+        displayName: displayName.trim(),
+        sports: mergedSports,
+        favorites: prefs.favorites,
+        language: prefs.language,
+      });
       location.assign('/');
       return;
     }

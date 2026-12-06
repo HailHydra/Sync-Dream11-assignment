@@ -1,4 +1,4 @@
-# SYNC — Sports Intelligence Demo
+`# SYNC — Sports Intelligence Demo
 
 A mobile-first sports companion demo with a red, image-led interface. The first screen ranks suspenseful matches by a demo tension score. Opening a match leads to stream connection and then catch-up features.
 
@@ -14,7 +14,7 @@ npm.cmd run dev
 
 Open `http://127.0.0.1:5173`. The dev server watches the source files and rebuilds when they change. To produce a static bundle, run `npm.cmd run build`; the output is in `dist/`. Run `npm.cmd run preview` to serve that bundle at `http://127.0.0.1:4173`.
 
-The optional profile journey is at `http://127.0.0.1:5173/?signup=1` or **Your profile → Edit your sports profile**. The app opens on the match feed, even for first-time visitors.
+First-time visitors start on the Sign-In / Demo Sign-In screen (`/`), where they can either sign in with their name, sports, favorite teams, and catch-up language or click **Use Demo Sign In** to open a curated dashboard immediately. Preferences can also be adjusted anytime in **Your profile** or via `http://127.0.0.1:5173/?signup=1`.
 
 The build uses `esbuild-wasm` and a small Node server. It avoids native Rollup binaries, which are blocked by Application Control on the supplied Windows machine.
 
