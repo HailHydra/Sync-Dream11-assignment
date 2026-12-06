@@ -1,0 +1,16 @@
+/* Final measurements against the supplied 448 × 900 reference screens. */
+.app-header { height: 60px; }
+.pill { min-height: 32px; }
+.hero-actions button { min-height: 33px; padding: 7px 10px; }
+.scoreboard { gap: 13px; }
+.scoreboard-top > button {
+  border: 0;
+  border-radius: 999px;
+  background: #f9c6d0;
+  color: #5a1226;
+  font: 600 12px/18px 'Reddit Mono', monospace;
+  padding: 4px 12px;
+}
+.catchup-section { gap: 12px; }
+.window-scroll .pill { min-height: 28px; padding: 4px 12px; }
+.length-tabs button { padding: 6px 3px; }

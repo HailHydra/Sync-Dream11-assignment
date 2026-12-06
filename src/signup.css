@@ -1,0 +1,120 @@
+.onboarding-frame {
+  width: min(100%, 448px);
+  min-height: 100dvh;
+  height: auto;
+  padding: 28px 24px 32px;
+  gap: 30px;
+  background: #191618;
+  color: #fff8f5;
+}
+.onboarding-frame .brand-icon,
+.signup-hero-mark {
+  background: #f7a7bb;
+  color: #34151f;
+}
+.onboarding-frame .brand-copy strong { letter-spacing: .04em; }
+.onboarding-frame .demo-badge {
+  border-color: #50434a;
+  background: #30282d;
+  color: #d8cbd0;
+}
+.signup-exit { border: 0; background: transparent; color: #f7a7bb; font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.signup-progress { display: flex; align-items: center; gap: 16px; }
+.signup-progress > button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: #30282d;
+  color: #fff8f5;
+}
+.signup-progress > div { flex: 1; display: grid; gap: 9px; }
+.signup-progress span { color: #d7c8cf; font-size: 12px; font-weight: 700; }
+.signup-progress-track { height: 4px; border-radius: 99px; background: #50434a; overflow: hidden; }
+.signup-progress-track i { display: block; height: 100%; background: #f7a7bb; transition: width .2s ease; }
+.onboarding-frame .onboard-main { display: flex; align-items: flex-start; width: 100%; padding-top: clamp(10px, 5vh, 44px); }
+.onboarding-frame .onboard-main section { width: 100%; gap: 22px; }
+.onboarding-frame .onboard-main h1,
+.onboarding-frame .onboard-main h2 { color: #fff8f5; letter-spacing: -.04em; }
+.onboarding-frame .onboard-main h1 { font-size: clamp(32px, 9vw, 42px); line-height: 1.08; }
+.onboarding-frame .onboard-main section > p,
+.onboarding-frame .section-intro p { color: #d7c8cf; font-size: 15px; line-height: 1.5; }
+.onboarding-frame .onboard-main section > h1 + p,
+.onboarding-frame .onboard-main section > h2 + p { margin-top: -8px; }
+.signup-eyebrow { color: #f7a7bb; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+.signup-hero-mark { width: 92px; height: 92px; border-radius: 28px; display: grid; place-items: center; }
+.signup-welcome .signup-hero-mark { margin-bottom: 15px; transform: rotate(-7deg); }
+.signup-welcome .signup-hero-mark svg { transform: rotate(7deg); }
+.signup-preview { display: flex; align-items: center; gap: 12px; padding: 16px; background: #30282d; border-radius: 14px; color: #f7d4dd; font-size: 13px; line-height: 1.4; }
+.signup-preview svg { flex: none; }
+.signup-details label { font-size: 13px; font-weight: 700; margin-bottom: -12px; }
+.signup-details input { width: 100%; min-height: 52px; border: 1px solid #716068; border-radius: 8px; padding: 14px 16px; color: #fff8f5; background: #30282d; outline: none; }
+.signup-details input:focus { border-color: #f7a7bb; box-shadow: 0 0 0 2px #f7a7bb55; }
+.signup-details input::placeholder { color: #af9da5; }
+.signup-details input[aria-invalid="true"] { border-color: #ff9b9b; }
+.signup-error { color: #ffaaa9; margin-top: -15px; }
+.onboarding-frame .signup-demo-note { font-size: 12px !important; color: #a999a1 !important; }
+.onboarding-frame .sport-select-card,
+.onboarding-frame .language-choice { background: #30282d; border-color: #50434a; color: #fff8f5; }
+.onboarding-frame .sport-select-card.selected,
+.onboarding-frame .language-choice.selected { background: #473039; border-color: #f7a7bb; }
+.onboarding-frame .sport-icon-box { color: #f7a7bb; background: #493a42; }
+.onboarding-frame .sport-option-text small,
+.onboarding-frame .language-choice small,
+.onboarding-frame .lang-code,
+.onboarding-frame .muted-center,
+.onboarding-frame .also-supported { color: #c9b8c0; }
+.onboarding-frame .round-check { background: #30282d; border-color: #78666e; }
+.onboarding-frame .selected .round-check { background: #f7a7bb; border-color: #f7a7bb; color: #34151f; }
+.sport-search-label { font-size: 12px; font-weight: 700; margin-bottom: -14px; }
+.sport-search { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid #716068; border-radius: 10px; background: #30282d; color: #fff8f5; }
+.sport-search::placeholder { color: #bbaab1; }
+.sport-catalog { display: grid; gap: 10px; width: 100%; }
+.sport-catalog-item { border: 1px solid #50434a; border-radius: 15px; background: #30282d; overflow: hidden; }
+.sport-catalog-item.selected { border-color: #f7a7bb; background: #473039; }
+.sport-catalog-choice { display: flex; width: 100%; align-items: center; gap: 12px; padding: 13px 14px 8px; border: 0; background: transparent; color: #fff8f5; text-align: left; }
+.sport-catalog-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 11px; background: #493a42; font-size: 23px; }
+.sport-catalog-copy { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.sport-catalog-copy strong { font-size: 14px; }
+.sport-catalog-copy small { color: #cfbec6; font-size: 11px; line-height: 1.3; }
+.sport-catalog-item .round-check { width: 23px; height: 23px; }
+.sport-catalog-meta { display: flex; justify-content: space-between; align-items: center; padding: 0 14px 10px 66px; }
+.sport-catalog-meta span { color: #d0bbc4; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.sport-catalog-meta button { border: 0; background: transparent; color: #f7a7bb; font-size: 11px; font-weight: 700; padding: 3px 0; }
+.sport-catalog-detail { display: grid; gap: 10px; padding: 12px 14px 14px; border-top: 1px solid #65535c; color: #e6d9df; font-size: 12px; line-height: 1.4; }
+.sport-catalog-detail > div { display: grid; gap: 3px; }
+.sport-catalog-detail b { color: #f7a7bb; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.onboarding-frame .sport-catalog-note { color: #bbaab1 !important; font-size: 11px !important; }
+.onboarding-frame .team-groups h3 { color: #f7a7bb; font-size: 13px; }
+.onboarding-frame .pill { background: #30282d; color: #fff8f5; border-color: #65535c; }
+.onboarding-frame .pill.active { background: #f7a7bb; color: #34151f; border-color: #f7a7bb; }
+.onboarding-frame .plain-link { color: #f7a7bb; }
+.signup-summary { display: grid; border: 1px solid #50434a; border-radius: 16px; overflow: hidden; }
+.signup-summary > div { padding: 14px 16px; display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.signup-summary > div + div { border-top: 1px solid #50434a; }
+.signup-summary span { color: #c9b8c0; font-size: 12px; }
+.signup-summary strong { text-align: right; font-size: 13px; }
+.onboarding-frame .onboard-footer { padding-top: 0; }
+.onboarding-frame .onboard-footer p { color: #c9b8c0; }
+.onboarding-frame .primary-cta { min-height: 54px; border-radius: 999px; color: #34151f; background: #f7a7bb; font-size: 15px; font-weight: 800; }
+.onboarding-frame .primary-cta:hover { background: #ffbfd0; }
+.signup-replay { width: 100%; border: 1px solid #e6ddd8; border-radius: 16px; background: #fff; padding: 15px; display: flex; align-items: center; gap: 10px; color: #9c3e54; font-size: 13px; font-weight: 700; }
+.signup-replay svg:last-child { margin-left: auto; }
+@media (max-height: 700px) { .onboarding-frame { gap: 18px; padding-top: 18px; padding-bottom: 22px; } .onboarding-frame .onboard-main { padding-top: 6px; } .onboarding-frame .onboard-main section { gap: 15px; } }
+@media (min-width: 800px) {
+  .onboarding-frame { width: min(calc(100% - 48px), 520px); padding: 38px 46px; }
+  .onboarding-frame .sport-select-list { display: flex; }
+  .onboarding-frame .sport-select-card { flex-direction: row; align-items: center; min-height: 78px; }
+  .onboarding-frame .sport-option-text { flex: 1; }
+  .onboarding-frame .round-check { position: static; }
+  .onboarding-frame .onboard-footer { max-width: none; }
+}
+@media (min-width: 800px) { .app-main > .signup-replay { grid-column: 1 / -1; } }
+.stream-moments { display: grid; gap: 9px; width: 100%; padding-top: 12px; border-top: 1px solid #eee5e0; }
+.stream-moment { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid #e6ddd8; border-radius: 12px; background: #fff; }
+.stream-moment strong { color: #5a1226; font-size: 12px; }
+.stream-moment p { color: #554245; font-size: 12px; line-height: 1.4; }
+.stream-moment small { color: #786568; font-size: 10px; line-height: 1.4; }
