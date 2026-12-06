@@ -10,6 +10,10 @@ function json(res, status, value) {
 }
 
 async function readLimited(req, limit) {
+  if (Buffer.isBuffer(req.body)) {
+    if (req.body.length > limit) throw Object.assign(new Error('Request is too large.'), { status: 413 });
+    return req.body;
+  }
   const chunks = [];
   let size = 0;
   for await (const chunk of req) {
@@ -18,6 +22,12 @@ async function readLimited(req, limit) {
     chunks.push(chunk);
   }
   return Buffer.concat(chunks);
+}
+
+async function readJsonBody(req, limit) {
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) return req.body;
+  if (typeof req.body === 'string') return JSON.parse(req.body);
+  return JSON.parse((await readLimited(req, limit)).toString('utf8'));
 }
 
 async function groqRequest(path, options, fetchImpl) {
@@ -55,7 +65,7 @@ export function createApi({ fetchImpl = fetch, getKey = () => process.env.GROQ_A
       }
       if (pathname === '/api/stream/recap' && req.method === 'POST') {
         if (!String(req.headers['content-type'] || '').startsWith('application/json')) { json(res, 415, { error:'Send JSON.' }); return true; }
-        const input = JSON.parse((await readLimited(req, MAX_JSON_BYTES)).toString('utf8'));
+        const input = await readJsonBody(req, MAX_JSON_BYTES);
         const language = ['en','hi','hinglish'].includes(input.language) ? input.language : 'en';
         const level = ['quick','standard','detailed'].includes(input.level) ? input.level : 'standard';
         const match = String(input.match || 'live stream').slice(0, 100);
@@ -85,7 +95,7 @@ export function createApi({ fetchImpl = fetch, getKey = () => process.env.GROQ_A
       }
       if (pathname === '/api/stream/analyze' && req.method === 'POST') {
         if (!String(req.headers['content-type'] || '').startsWith('application/json')) { json(res, 415, { error:'Send JSON.' }); return true; }
-        const input = JSON.parse((await readLimited(req, MAX_JSON_BYTES)).toString('utf8'));
+        const input = await readJsonBody(req, MAX_JSON_BYTES);
         const transcript = String(input.transcript || '').trim().slice(0, 10000);
         const match = String(input.match || 'live stream').slice(0, 100);
         const at = String(input.at || new Date().toISOString()).slice(0, 30);

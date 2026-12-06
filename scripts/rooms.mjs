@@ -13,6 +13,11 @@ function reply(res, status, value) {
 
 async function bodyJson(req, maxBytes = 16000) {
   if (!String(req.headers['content-type'] || '').startsWith('application/json')) throw Object.assign(new Error('Send JSON.'), { status: 415 });
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) return req.body;
+  if (typeof req.body === 'string') {
+    try { return JSON.parse(req.body); }
+    catch { throw Object.assign(new Error('Invalid JSON.'), { status: 400 }); }
+  }
   let bytes = 0;
   const chunks = [];
   for await (const chunk of req) {
